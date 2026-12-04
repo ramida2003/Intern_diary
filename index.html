@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Field Journal &amp; Scrapbook | Penuka LGR — Lion Brewery Internship</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            hand: ['Caveat', 'cursive'],
+            mono: ['Courier Prime', 'monospace'],
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            desk: '#E6DDD0',
+            paper: '#FAF5EB',
+            paperDark: '#F2E9D8',
+            kraft: '#D6BEA0',
+            ink: '#29221C',
+            inkMuted: '#5C5046',
+            stampRed: '#A63A2B',
+            stampBlue: '#2B4C65',
+            maltGold: '#C88A2E',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Warm Wooden Desk Surface */
+    body {
+      background-color: #E3D8C8;
+      background-image: 
+        radial-gradient(rgba(120, 92, 62, 0.08) 1px, transparent 0),
+        linear-gradient(180deg, rgba(255, 250, 240, 0.35) 0%, rgba(168, 146, 120, 0.25) 100%);
+      background-size: 24px 24px, 100% 100%;
+      color: #29221C;
+      overflow-x: hidden;
+    }
+
+    /* Cream Field Notebook Paper Texture & Dot Grid */
+    .journal-page {
+      background-color: #FAF5EB;
+      background-image: 
+        radial-gradient(#D5C9B6 1.15px, transparent 1.15px),
+        linear-gradient(to right, rgba(210, 195, 175, 0.18) 0%, rgba(255, 255, 255, 0.4) 50%, rgba(210, 195, 175, 0.25) 100%);
+      background-size: 22px 22px, 100% 100%;
+      box-shadow: 
+        0 20px 50px -12px rgba(58, 43, 28, 0.28),
+        0 4px 12px rgba(58, 43, 28, 0.12),
+        inset 0 0 40px rgba(214, 196, 170, 0.28);
+      border: 1px solid #DFD3C1;
+    }
+
+    /* Washi Tape Strips */
+    .washi-tape {
+      background-color: rgba(226, 189, 134, 0.62);
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.18),
+        rgba(255, 255, 255, 0.18) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+      backdrop-filter: blur(1px);
+      border-left: 1px dashed rgba(140, 105, 65, 0.35);
+      border-right: 1px dashed rgba(140, 105, 65, 0.35);
+    }
+
+    .washi-sage {
+      background-color: rgba(154, 179, 150, 0.58);
+    }
+
+    .washi-amber {
+      background-color: rgba(235, 174, 88, 0.58);
+    }
+
+    /* Sticky Note Paper */
+    .sticky-note {
+      background: linear-gradient(135deg, #FFF7C2 0%, #F7E896 100%);
+      box-shadow: 2px 5px 12px rgba(65, 50, 30, 0.16);
+      border-bottom-right-radius: 18px 4px;
+    }
+
+    .sticky-note-peach {
+      background: linear-gradient(135deg, #FDE2CE 0%, #F7C9AA 100%);
+      box-shadow: 2px 5px 12px rgba(65, 50, 30, 0.16);
+    }
+
+    /* Torn Kraft Paper Scrap */
+    .kraft-scrap {
+      background-color: #DEC8AA;
+      background-image: radial-gradient(rgba(90, 65, 40, 0.08) 1px, transparent 0);
+      background-size: 12px 12px;
+      box-shadow: 0 4px 12px rgba(60, 45, 28, 0.14);
+      border: 1px solid #C8AE8B;
+    }
+
+    /* Polaroid Frame */
+    .polaroid-card {
+      background: #FFFDF9;
+      padding: 12px 12px 22px 12px;
+      box-shadow: 0 8px 20px rgba(45, 34, 22, 0.16), 0 1px 3px rgba(45, 34, 22, 0.1);
+      border: 1px solid #EAE2D3;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+    }
+
+    .polaroid-card:hover {
+      transform: translateY(-5px) rotate(0deg) !important;
+      box-shadow: 0 16px 30px rgba(45, 34, 22, 0.22);
+      z-index: 20;
+    }
+
+    /* Rubber Ink Stamp */
+    .ink-stamp {
+      border: 2.5px solid currentColor;
+      border-radius: 6px;
+      padding: 3px 10px;
+      font-family: 'Courier Prime', monospace;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      mask-image: radial-gradient(circle at 30% 40%, black 60%, rgba(0,0,0,0.65) 100%);
+    }
+
+    /* Ruled Journal Lines for Log Entries */
+    .ruled-lines {
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 27px,
+        rgba(176, 190, 197, 0.32) 28px
+      );
+      line-height: 28px;
+    }
+
+    /* Page Flip Fade Animation */
+    .page-enter {
+      animation: pageReveal 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-4 px-2 sm:py-8 sm:px-6 lg:px-10 selection:bg-amber-300/60 selection:text-ink">
+
+  <!-- TOP DESK RIBBON / QUICK CONTROLS -->
+  <div class="max-w-6xl mx-auto mb-4 flex flex-wrap items-center justify-between gap-3 px-2">
+    <div class="flex items-center gap-2.5">
+      <span class="inline-block w-3 h-3 rounded-full bg-stampRed shadow-sm"></span>
+      <span class="font-mono text-xs sm:text-sm font-bold tracking-wider uppercase text-inkMuted">
+        Field Notebook No. 01 • Biyagama Brewhouse
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2.5">
+      <button onclick="openModal()" class="px-3.5 py-1.5 rounded-lg bg-[#29221C] hover:bg-[#3F342B] text-[#FAF5EB] font-mono text-xs font-bold shadow-md transition-transform active:scale-95 flex items-center gap-1.5">
+        <span>+ Paste New Scrap / Log</span>
+      </button>
+      <button onclick="copyDataArray()" class="px-3 py-1.5 rounded-lg bg-[#FAF5EB] hover:bg-white text-ink border border-[#C8B9A3] font-mono text-xs font-bold shadow-sm transition-transform active:scale-95">
+        Copy JSON
+      </button>
+    </div>
+  </div>
+  <div id="copyToast" class="max-w-6xl mx-auto px-2 text-right font-mono text-xs text-emerald-800 font-bold h-4 mb-1"></div>
+
+  <!-- MAIN OPEN NOTEBOOK CONTAINER WITH PROTRUDING BOOKMARK TABS -->
+  <div class="max-w-6xl mx-auto relative flex flex-col lg:flex-row items-stretch">
+
+    <!-- MOBILE / TABLET TOP INDEX TABS -->
+    <div class="flex lg:hidden overflow-x-auto gap-1.5 px-2 pb-0 z-20">
+      <button onclick="switchChapter('cover')" data-tab="cover" class="chapter-tab-mobile px-3.5 py-2 rounded-t-xl font-mono text-xs font-bold border border-b-0 border-[#C8B9A3] bg-[#FAF5EB] text-ink shadow-sm whitespace-nowrap">
+        01. Cover &amp; Profile
+      </button>
+      <button onclick="switchChapter('brewing')" data-tab="brewing" class="chapter-tab-mobile px-3.5 py-2 rounded-t-xl font-mono text-xs font-bold border border-b-0 border-[#C8B9A3] bg-[#E8DEC8] text-inkMuted whitespace-nowrap">
+        02. Art of Brewing
+      </button>
+      <button onclick="switchChapter('logs')" data-tab="logs" class="chapter-tab-mobile px-3.5 py-2 rounded-t-xl font-mono text-xs font-bold border border-b-0 border-[#C8B9A3] bg-[#E8DEC8] text-inkMuted whitespace-nowrap">
+        03. Weekly Logs
+      </button>
+      <button onclick="switchChapter('workbench')" data-tab="workbench" class="chapter-tab-mobile px-3.5 py-2 rounded-t-xl font-mono text-xs font-bold border border-b-0 border-[#C8B9A3] bg-[#E8DEC8] text-inkMuted whitespace-nowrap">
+        04. Spend &amp; Analytics
+      </button>
+    </div>
+
+    <!-- OPEN JOURNAL PAPER SPREAD -->
+    <main class="journal-page relative flex-1 rounded-2xl lg:rounded-3xl p-5 sm:p-8 lg:p-12 min-h-[760px] overflow-hidden">
+      
+      <!-- Subtle Coffee Ring Stain Watermark (Top Right) -->
+      <svg class="pointer-events-none absolute -top-10 -right-10 w-48 h-48 opacity-[0.07] text-[#6F4E37]" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="72" stroke="currentColor" stroke-width="5" />
+        <circle cx="103" cy="98" r="70" stroke="currentColor" stroke-width="2" stroke-dasharray="18 8 40 12" />
+      </svg>
+
+      <!-- ========================================================= -->
+      <!-- CHAPTER 1: COVER & INTERN PROFILE SCRAPBOOK SPREAD        -->
+      <!-- ========================================================= -->
+      <section id="chapter-cover" class="chapter-section page-enter relative z-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          
+          <!-- LEFT PAGE: BOOK TITLE, AUTHOR & FIELD STAMP -->
+          <div class="lg:col-span-6 space-y-6 lg:pr-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="ink-stamp text-stampRed text-xs -rotate-2">CONFIDENTIALITY SANITIZED</span>
+              <span class="font-mono text-xs text-inkMuted">EST. DEC 2026</span>
+            </div>
+
+            <!-- Leather/Kraft Bookplate Title Card -->
+            <div class="kraft-scrap rounded-xl p-6 sm:p-7 relative">
+              <div class="washi-tape w-24 h-6 absolute -top-3 left-1/2 -translate-x-1/2 -rotate-2"></div>
+              <p class="font-mono text-xs uppercase tracking-widest text-inkMuted mb-2">Industrial Training Logbook</p>
+              <h1 class="font-serif text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-ink leading-[1.12]">
+                Procurement &amp; Brewing Supply Chain Journal
+              </h1>
+              <div class="mt-4 pt-4 border-t border-[#B89D7A] flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-ink">
+                <span>LION BREWERY (CEYLON) PLC</span>
+                <span>BIYAGAMA, SRI LANKA</span>
+              </div>
+            </div>
+
+            <!-- Intern Identity Card Pinned with Brass Clip -->
+            <div class="bg-white/80 rounded-xl p-5 border border-[#D8CCB8] shadow-sm relative">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <span class="font-hand text-xl text-stampRed font-bold block -mb-1">Intern Field Credentials:</span>
+                  <h2 class="font-serif text-xl font-bold text-ink">Penuka LGR</h2>
+                  <p class="font-mono text-xs text-inkMuted mt-0.5">Ramindu Penuka Liyana Gamage</p>
+                </div>
+                <span class="ink-stamp text-stampBlue text-[10px] rotate-3">ACTIVE INTERN</span>
+              </div>
+
+              <p class="text-sm text-inkMuted leading-relaxed mt-3">
+                3rd-Year Undergraduate in <strong class="text-ink">Transport Management &amp; Logistics Engineering (TMLE)</strong> at the <strong class="text-ink">University of Moratuwa</strong>. Documenting weekly reflections on ERP procurement workflows, spend analytics, and the craft of brewing at scale.
+              </p>
+
+              <div class="mt-4 flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded bg-[#EFE6D5] font-mono text-[11px] text-ink">SAP MM</span>
+                <span class="px-2.5 py-1 rounded bg-[#EFE6D5] font-mono text-[11px] text-ink">Spend &amp; PPV Analytics</span>
+                <span class="px-2.5 py-1 rounded bg-[#EFE6D5] font-mono text-[11px] text-ink">Brewery MRO &amp; Packaging</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT PAGE: SCRAPBOOK COLLAGE & STICKY NOTE METRICS -->
+          <div class="lg:col-span-6 space-y-6 lg:pl-4">
+            <div class="flex items-center justify-between">
+              <span class="font-hand text-2xl font-bold text-ink">Pinned Field Summary &amp; Quick Index</span>
+              <span class="font-mono text-xs text-inkMuted">p. 01</span>
+            </div>
+
+            <!-- Polaroid Snapshot of the Brewhouse Craft -->
+            <div class="polaroid-card max-w-md mx-auto -rotate-1 relative">
+              <div class="washi-tape washi-sage w-28 h-6 absolute -top-3 right-6 rotate-3"></div>
+              <div class="rounded-sm bg-gradient-to-br from-[#D99B38] via-[#B86F1B] to-[#69380C] p-5 text-[#FFF9EE] relative overflow-hidden">
+                <!-- Stylized Copper Mash Tun & Golden Pilsner SVG Illustration -->
+                <svg class="w-full h-36" viewBox="0 0 320 140" fill="none">
+                  <!-- Copper Kettle Silhouette -->
+                  <path d="M55 120 L55 68 C55 44, 125 44, 125 68 L125 120 Z" fill="#E69D45" fill-opacity="0.35" stroke="#FCE3B4" stroke-width="2"/>
+                  <path d="M78 46 L78 24 L102 24 L102 46" stroke="#FCE3B4" stroke-width="2"/>
+                  <ellipse cx="90" cy="70" rx="35" ry="7" stroke="#FCE3B4" stroke-width="1.5"/>
+                  <!-- Barley Stalk Illustration -->
+                  <path d="M225 122 Q232 75 245 30" stroke="#FDE68A" stroke-width="2" stroke-linecap="round"/>
+                  <ellipse cx="235" cy="45" rx="5" ry="10" transform="rotate(-28 235 45)" fill="#FDE68A" fill-opacity="0.7"/>
+                  <ellipse cx="248" cy="52" rx="5" ry="10" transform="rotate(28 248 52)" fill="#FDE68A" fill-opacity="0.7"/>
+                  <ellipse cx="230" cy="65" rx="5" ry="10" transform="rotate(-28 230 65)" fill="#FDE68A" fill-opacity="0.7"/>
+                  <ellipse cx="244" cy="72" rx="5" ry="10" transform="rotate(28 244 72)" fill="#FDE68A" fill-opacity="0.7"/>
+                  <ellipse cx="226" cy="85" rx="5" ry="10" transform="rotate(-28 226 85)" fill="#FDE68A" fill-opacity="0.7"/>
+                  <!-- Effervescent Bubbles -->
+                  <circle cx="165" cy="95" r="3" fill="#FFFBEB" fill-opacity="0.6"/>
+                  <circle cx="176" cy="72" r="4.5" fill="#FFFBEB" fill-opacity="0.5"/>
+                  <circle cx="160" cy="50" r="2.5" fill="#FFFBEB" fill-opacity="0.7"/>
+                  <circle cx="182" cy="36" r="3.5" fill="#FFFBEB" fill-opacity="0.5"/>
+                </svg>
+                <div class="flex items-center justify-between text-xs font-mono text-amber-100/90 mt-1">
+                  <span>BIYAGAMA BREWHOUSE</span>
+                  <span>6.8°P → GOLDEN LAGER</span>
+                </div>
+              </div>
+              <p class="font-hand text-xl text-ink text-center mt-3">
+                "Where gleaming copper mash tuns meet precision supply chain planning."
+              </p>
+            </div>
+
+            <!-- 3 Sticky Notes Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              <div class="sticky-note p-4 -rotate-1">
+                <span class="font-mono text-[10px] uppercase text-inkMuted block">Diary Progress</span>
+                <span id="coverWeeksCount" class="font-serif text-2xl font-extrabold text-ink">02 Weeks</span>
+                <p class="font-hand text-lg text-ink leading-tight mt-1">Logged &amp; sanitized for portfolio</p>
+              </div>
+
+              <div class="sticky-note-peach p-4 rotate-1">
+                <span class="font-mono text-[10px] uppercase text-inkMuted block">Core ERP</span>
+                <span class="font-serif text-xl font-extrabold text-ink">SAP MM</span>
+                <p class="font-hand text-lg text-ink leading-tight mt-1">PRs, RFQs, POs &amp; 3-way match</p>
+              </div>
+
+              <div class="sticky-note p-4 -rotate-1">
+                <span class="font-mono text-[10px] uppercase text-inkMuted block">Brewing Scope</span>
+                <span class="font-serif text-xl font-extrabold text-ink">5 Stages</span>
+                <p class="font-hand text-lg text-ink leading-tight mt-1">Malt-to-bottle sourcing map</p>
+              </div>
+            </div>
+
+            <!-- Interactive Navigation Prompt -->
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button onclick="switchChapter('brewing')" class="px-4 py-2 rounded-xl bg-[#C88A2E] hover:bg-[#B37820] text-white font-mono text-xs font-bold shadow-sm transition-all">
+                Explore Inside the Brewery →
+              </button>
+              <button onclick="switchChapter('logs')" class="px-4 py-2 rounded-xl bg-[#EFE6D5] hover:bg-[#E4D7C0] text-ink border border-[#C8B9A3] font-mono text-xs font-bold transition-all">
+                Read Weekly Field Logs →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- CHAPTER 2: THE ART OF BREWING (SCRAPBOOK & POLAROIDS)     -->
+      <!-- ========================================================= -->
+      <section id="chapter-brewing" class="chapter-section hidden page-enter relative z-20 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#D8CCB8] pb-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-stampRed font-bold">Chapter II • Factory Floor Scrapbook</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">The Beauty of Brewing Inside Lion Brewery</h2>
+            <p class="text-sm text-inkMuted mt-1">
+              Click any pinned Polaroid stage below to inspect the brewing science and what Procurement sources to keep the line running.
+            </p>
+          </div>
+          <span class="ink-stamp text-maltGold text-xs self-start sm:self-auto">BIYAGAMA PLANT</span>
+        </div>
+
+        <!-- 5 Polaroid Thumbnails -->
+        <div id="polaroidStrip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 pt-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Detailed Torn-Paper & Index Card Inspector -->
+        <div id="brewingDetailSpread" class="mt-6">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- CHAPTER 3: WEEKLY FIELD LOGS (RULED JOURNAL PAGES)        -->
+      <!-- ========================================================= -->
+      <section id="chapter-logs" class="chapter-section hidden page-enter relative z-20 space-y-6">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#D8CCB8] pb-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-stampBlue font-bold">Chapter III • Chronological Logbook</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">Weekly Procurement &amp; Floor Entries</h2>
+            <p class="text-sm text-inkMuted mt-1">
+              Filter by stamp tags or search keywords. All entries adhere strictly to corporate NDA guidelines.
+            </p>
+          </div>
+
+          <!-- Search Box -->
+          <div class="relative w-full lg:w-72">
+            <input 
+              type="text" 
+              id="diarySearch" 
+              placeholder="Search SAP, PPV, MRO, malt..." 
+              class="w-full pl-9 pr-3 py-2 rounded-lg bg-white/85 border border-[#C8B9A3] font-mono text-xs text-ink placeholder-inkMuted/60 focus:outline-none focus:border-maltGold"
+            />
+            <svg class="w-4 h-4 text-inkMuted absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+
+        <!-- Stamp Tag Filter Bar -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button data-tag="ALL" class="log-filter-btn px-3 py-1 rounded font-mono text-xs font-bold bg-ink text-paper shadow-sm">ALL LOGS</button>
+          <button data-tag="#Brewhouse" class="log-filter-btn px-3 py-1 rounded font-mono text-xs font-bold bg-[#EFE6D5] text-ink hover:bg-[#E2D4BC] border border-[#C8B9A3]">#Brewhouse</button>
+          <button data-tag="#SAP_MM" class="log-filter-btn px-3 py-1 rounded font-mono text-xs font-bold bg-[#EFE6D5] text-ink hover:bg-[#E2D4BC] border border-[#C8B9A3]">#SAP_MM</button>
+          <button data-tag="#Analytics" class="log-filter-btn px-3 py-1 rounded font-mono text-xs font-bold bg-[#EFE6D5] text-ink hover:bg-[#E2D4BC] border border-[#C8B9A3]">#Analytics</button>
+          <button data-tag="#Sourcing" class="log-filter-btn px-3 py-1 rounded font-mono text-xs font-bold bg-[#EFE6D5] text-ink hover:bg-[#E2D4BC] border border-[#C8B9A3]">#Sourcing</button>
+          <button data-tag="#Process" class="log-filter-btn px-3 py-1 rounded font-mono text-xs font-bold bg-[#EFE6D5] text-ink hover:bg-[#E2D4BC] border border-[#C8B9A3]">#Process</button>
+        </div>
+
+        <!-- Log Entries Feed -->
+        <div id="journalEntriesFeed" class="space-y-8 pt-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- CHAPTER 4: ANALYTICAL WORKBENCH & COMPETENCY SCRAPS       -->
+      <!-- ========================================================= -->
+      <section id="chapter-workbench" class="chapter-section hidden page-enter relative z-20 space-y-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#D8CCB8] pb-4">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-maltGold font-bold">Chapter IV • Analytical Clippings</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink mt-1">Procurement Analytics &amp; Competency Matrix</h2>
+            <p class="text-sm text-inkMuted mt-1">
+              Methodologies, anonymized variance models, and core supply chain capabilities built during placement.
+            </p>
+          </div>
+          <span class="ink-stamp text-stampBlue text-xs self-start sm:self-auto">DATA &amp; ERP</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          <!-- Left: PPV & Maverick Spend Blueprint Clipping -->
+          <div class="lg:col-span-6 kraft-scrap rounded-2xl p-6 relative space-y-4">
+            <div class="washi-tape washi-amber w-28 h-6 absolute -top-3 left-8 -rotate-2"></div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold uppercase text-ink">Mini-Project Clipping #01</span>
+              <span class="px-2 py-0.5 rounded bg-white/70 font-mono text-[11px] text-ink">Excel + Power Query</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-ink">Purchase Price Variance (PPV) &amp; Maverick Spend Tracker</h3>
+            <p class="text-sm text-ink leading-relaxed">
+              Built a repeatable variance model to compare historical contracted unit benchmarks against actual PO line-item prices across anonymized indirect &amp; MRO categories.
+            </p>
+
+            <!-- Anonymized Dummy Data Table -->
+            <div class="bg-[#FAF5EB] rounded-xl p-3.5 border border-[#C8AE8B] overflow-x-auto">
+              <table class="w-full text-left font-mono text-xs">
+                <thead>
+                  <tr class="border-b border-[#D8CCB8] text-inkMuted">
+                    <th class="pb-2">SKU Group (Demo)</th>
+                    <th class="pb-2">Std Benchmark</th>
+                    <th class="pb-2">Actual PO</th>
+                    <th class="pb-2">Variance</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[#EAE0D0] text-ink">
+                  <tr>
+                    <td class="py-2">Filler Valve Seals</td>
+                    <td class="py-2">100.0 idx</td>
+                    <td class="py-2">96.5 idx</td>
+                    <td class="py-2 text-emerald-700 font-bold">-3.5% Fav</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2">CIP Sanitizer Bulk</td>
+                    <td class="py-2">100.0 idx</td>
+                    <td class="py-2">100.0 idx</td>
+                    <td class="py-2 text-inkMuted">0.0% On-Contract</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2">Ad-Hoc Conveyor Belt</td>
+                    <td class="py-2">100.0 idx</td>
+                    <td class="py-2">108.2 idx</td>
+                    <td class="py-2 text-stampRed font-bold">+8.2% Spot</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="font-hand text-xl text-ink">
+              Note: Spot ("maverick") buys flagged for quarterly rate-card consolidation!
+            </p>
+          </div>
+
+          <!-- Right: Handwritten Competency Checklist & GitHub Workflow -->
+          <div class="lg:col-span-6 space-y-6">
+            <div class="bg-white/85 rounded-2xl p-6 border border-[#D8CCB8] shadow-sm space-y-4">
+              <h3 class="font-serif text-xl font-bold text-ink">Applied Competency Ledger</h3>
+              
+              <div class="space-y-4">
+                <div>
+                  <div class="flex justify-between font-mono text-xs mb-1">
+                    <span class="font-bold text-ink">SAP MM Procure-to-Pay (PR → PO → GRN)</span>
+                    <span class="text-stampBlue font-bold">85%</span>
+                  </div>
+                  <div class="h-2.5 bg-[#EFE6D5] rounded-full overflow-hidden border border-[#D8CCB8]">
+                    <div class="h-full bg-stampBlue rounded-full" style="width: 85%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between font-mono text-xs mb-1">
+                    <span class="font-bold text-ink">Spend &amp; Variance Modeling (Excel / BI)</span>
+                    <span class="text-maltGold font-bold">90%</span>
+                  </div>
+                  <div class="h-2.5 bg-[#EFE6D5] rounded-full overflow-hidden border border-[#D8CCB8]">
+                    <div class="h-full bg-maltGold rounded-full" style="width: 90%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between font-mono text-xs mb-1">
+                    <span class="font-bold text-ink">Brewery MRO &amp; Packaging Lead-Time Control</span>
+                    <span class="text-stampRed font-bold">78%</span>
+                  </div>
+                  <div class="h-2.5 bg-[#EFE6D5] rounded-full overflow-hidden border border-[#D8CCB8]">
+                    <div class="h-full bg-stampRed rounded-full" style="width: 78%"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Sticky Note GitHub Pages Instructions -->
+            <div class="sticky-note p-5 rotate-1 relative">
+              <h4 class="font-hand text-2xl font-bold text-ink">How to Update This Book on GitHub Pages:</h4>
+              <ol class="list-decimal list-inside text-xs font-mono text-ink space-y-1.5 mt-2">
+                <li>Click <strong>"+ Paste New Scrap / Log"</strong> at the top of the desk.</li>
+                <li>Write your weekly brewery floor insight &amp; procurement takeaway.</li>
+                <li>Click <strong>"Copy JSON"</strong> and paste it into <code class="bg-white/60 px-1 rounded">defaultEntries</code> in <code class="bg-white/60 px-1 rounded">index.html</code>.</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOOK PAGE FOOTER -->
+      <footer class="relative z-20 mt-12 pt-5 border-t border-[#D8CCB8] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs font-mono text-inkMuted">
+        <span>Penuka LGR • Dept. of TMLE, University of Moratuwa</span>
+        <span>NDA-Safe Digital Scrapbook • Lion Brewery Internship</span>
+      </footer>
+    </main>
+
+    <!-- RIGHT-EDGE PROTRUDING BOOKMARK DIVIDER TABS (DESKTOP) -->
+    <aside class="hidden lg:flex flex-col justify-start gap-3 pt-14 -ml-1 z-30">
+      <button onclick="switchChapter('cover')" data-tab="cover" class="chapter-tab-desktop text-left pl-4 pr-5 py-3.5 rounded-r-xl font-mono text-xs font-bold border border-l-0 border-[#C8B9A3] bg-[#FAF5EB] text-ink shadow-md translate-x-0 transition-all">
+        01. COVER
+      </button>
+      <button onclick="switchChapter('brewing')" data-tab="brewing" class="chapter-tab-desktop text-left pl-4 pr-5 py-3.5 rounded-r-xl font-mono text-xs font-bold border border-l-0 border-[#C8B9A3] bg-[#E6B86A] text-ink shadow hover:translate-x-1 transition-all">
+        02. BREWING
+      </button>
+      <button onclick="switchChapter('logs')" data-tab="logs" class="chapter-tab-desktop text-left pl-4 pr-5 py-3.5 rounded-r-xl font-mono text-xs font-bold border border-l-0 border-[#C8B9A3] bg-[#9BB59E] text-ink shadow hover:translate-x-1 transition-all">
+        03. DIARY LOGS
+      </button>
+      <button onclick="switchChapter('workbench')" data-tab="workbench" class="chapter-tab-desktop text-left pl-4 pr-5 py-3.5 rounded-r-xl font-mono text-xs font-bold border border-l-0 border-[#C8B9A3] bg-[#D99B84] text-ink shadow hover:translate-x-1 transition-all">
+        04. ANALYTICS
+      </button>
+    </aside>
+
+  </div>
+
+  <!-- MODAL: PASTE NEW INDEX CARD ENTRY -->
+  <div id="scrapModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#29221C]/60 backdrop-blur-xs">
+    <div class="journal-page rounded-2xl max-w-xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="washi-tape w-28 h-6 absolute -top-3 left-1/2 -translate-x-1/2"></div>
+      <div class="flex items-center justify-between border-b border-[#D8CCB8] pb-3">
+        <div>
+          <span class="font-mono text-xs text-stampRed font-bold">NEW INDEX CARD</span>
+          <h3 class="font-serif text-xl font-bold text-ink">Add Weekly Field Log</h3>
+        </div>
+        <button onclick="closeModal()" class="px-2.5 py-1 rounded bg-[#EFE6D5] hover:bg-[#E2D4BC] font-mono text-xs font-bold text-ink">ESC ✕</button>
+      </div>
+
+      <form id="scrapForm" class="space-y-3.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-xs font-bold text-ink mb-1">Week Number</label>
+            <input type="text" id="inWeek" required placeholder="Week 03" class="w-full px-3 py-2 rounded-lg bg-white border border-[#C8B9A3] font-mono text-xs text-ink" />
+          </div>
+          <div>
+            <label class="block font-mono text-xs font-bold text-ink mb-1">Date Range</label>
+            <input type="text" id="inDate" required placeholder="Dec 14 – Dec 18, 2026" class="w-full px-3 py-2 rounded-lg bg-white border border-[#C8B9A3] font-mono text-xs text-ink" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-mono text-xs font-bold text-ink mb-1">Entry Headline</label>
+          <input type="text" id="inTitle" required placeholder="e.g., Packaging Line Materials & Vendor Lead-Time Audit" class="w-full px-3 py-2 rounded-lg bg-white border border-[#C8B9A3] text-sm text-ink" />
+        </div>
+
+        <div>
+          <label class="block font-mono text-xs font-bold text-ink mb-1">Stamp Tags (comma separated)</label>
+          <input type="text" id="inTags" required placeholder="#Brewhouse, #SAP_MM, #Analytics" class="w-full px-3 py-2 rounded-lg bg-white border border-[#C8B9A3] font-mono text-xs text-ink" />
+        </div>
+
+        <div>
+          <label class="block font-mono text-xs font-bold text-ink mb-1">Polaroid / Factory Floor Observation</label>
+          <textarea id="inBrewery" rows="2" required placeholder="What did you see or learn inside the brewhouse or bottling hall?" class="w-full px-3 py-2 rounded-lg bg-white border border-[#C8B9A3] text-sm text-ink"></textarea>
+        </div>
+
+        <div>
+          <label class="block font-mono text-xs font-bold text-ink mb-1">Procurement &amp; Analytical Work (NDA-Safe)</label>
+          <textarea id="inWork" rows="3" required placeholder="Describe SAP MM workflows, RFQs, or Excel variance analysis..." class="w-full px-3 py-2 rounded-lg bg-white border border-[#C8B9A3] text-sm text-ink"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-mono text-xs font-bold text-ink mb-1">Tools &amp; Concepts</label>
+            <input type="text" id="inTools" required placeholder="SAP MM, Power Query, RFQ" class="w-full px-3 py-2 rounded-lg bg-white border border-[#C8B9A3] font-mono text-xs text-ink" />
+          </div>
+          <div>
+            <label class="block font-mono text-xs font-bold text-ink mb-1">Handwritten Margin Note</label>
+            <input type="text" id="inNote" required placeholder="Short takeaway for the margin..." class="w-full px-3 py-2 rounded-lg bg-white border border-[#C8B9A3] font-hand text-lg text-ink" />
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-lg bg-[#EFE6D5] font-mono text-xs font-bold text-ink">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-ink text-paper font-mono text-xs font-bold shadow">Paste into Journal</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // 1. BREWING STAGES SCRAPBOOK DATA
+    const brewingStages = [
+      {
+        id: 0,
+        code: "STAGE 01",
+        title: "Malted Barley & Hops",
+        caption: "Grain Silos & Aromatics",
+        tilt: "-rotate-2",
+        color: "from-[#D9A043] to-[#9E6B1E]",
+        craftStory: "Two-row malted barley, specialty roasted malts, aromatic hop pellets, and pure treated water form the soul of every brew. Inside the grain handling section, the warm biscuit aroma of crushed malt signals the start of a fresh batch.",
+        procurementRole: "Global agricultural commodity sourcing, ocean freight lead-time buffering, Certificate of Analysis (COA) moisture/extract verification, and multi-origin supplier risk planning.",
+        stamps: ["OTIF Delivery", "Import Lead-Time", "QA Specs"]
+      },
+      {
+        id: 1,
+        code: "STAGE 02",
+        title: "Copper Brewhouse",
+        caption: "Mashing & Kettle Boil",
+        tilt: "rotate-1",
+        color: "from-[#C9732B] to-[#874112]",
+        craftStory: "In the gleaming copper and stainless mash tuns, milled grist meets hot liquor so natural enzymes convert starches into sweet golden wort—followed by lautering and a vigorous kettle boil with hops.",
+        procurementRole: "Sourcing food-grade brewing enzymes, thermal energy utilities, specialized heat-exchanger gaskets, and preventive MRO spares so a batch never stalls mid-boil.",
+        stamps: ["Zero Line Stoppage", "Critical MRO Spares", "Utility Spend"]
+      },
+      {
+        id: 2,
+        code: "STAGE 03",
+        title: "Cold Fermentation",
+        caption: "Yeast & Lagering Cellars",
+        tilt: "-rotate-1",
+        color: "from-[#4A768C] to-[#2B4C65]",
+        craftStory: "Cooled wort enters towering cylindroconical fermenters where proprietary yeast strains create natural carbonation and crisp flavor profiles, followed by sub-zero lagering for smooth maturation.",
+        procurementRole: "Glycol refrigeration consumables, CO2 recovery system spares, food-grade CIP (Clean-in-Place) sanitizers, and sterile yeast propagation lab supplies.",
+        stamps: ["CIP Spend / hL", "Cold-Chain Uptime", "Vendor SLAs"]
+      },
+      {
+        id: 3,
+        code: "STAGE 04",
+        title: "Filtration & QA Lab",
+        caption: "Golden Clarity & IBU",
+        tilt: "rotate-2",
+        color: "from-[#C88A2E] to-[#8C5B14]",
+        craftStory: "Before packaging, matured beer passes through precision filtration to achieve signature golden brilliance, verified in the QA lab for bitterness (IBU), dissolved oxygen, and microbiological purity.",
+        procurementRole: "High-purity filter media, precision calibration gases, laboratory testing reagents, and ISO 22000 food-safety certified consumables.",
+        stamps: ["First-Pass QA", "Filter Media Yield", "ISO 22000"]
+      },
+      {
+        id: 4,
+        code: "STAGE 05",
+        title: "Bottling & Dispatch",
+        caption: "Kegs, Cans & Glass",
+        tilt: "-rotate-1",
+        color: "from-[#5A7D5C] to-[#365238]",
+        craftStory: "High-speed rotary fillers crown thousands of amber bottles, sleek aluminum cans, and stainless draught kegs per hour—locking in brewery-fresh taste for island-wide distribution.",
+        procurementRole: "High-volume packaging procurement: aluminum cans, crown corks, wet-strength labels, corrugated cartons, returnable bottle crates, and 3PL logistics coordination.",
+        stamps: ["PPV Governance", "Packaging OTIF", "Crate Turnaround"]
+      }
+    ];
+
+    // 2. WEEKLY DIARY ENTRIES (Edit or paste copied JSON here for GitHub Pages)
+    const defaultEntries = [
+      {
+        week: "Week 01",
+        date: "Nov 30 – Dec 04, 2026",
+        title: "Onboarding & Procurement Foundations",
+        tags: ["#Brewhouse", "#SAP_MM", "#Sourcing", "#Process"],
+        breweryObservation: "Attended the welcome and onboarding session, completed initial HR formalities and administrative documentation, and received briefings on company policies and workplace safety. Met HR and office staff, then joined an introductory factory visit. Visited the Mini Brewery Department via the bridge to observe product testing and new product development.",
+        procurementWork: "Learned the basics of the company's SAP ERP workflow and initiated user account access for the Procurement Department. Studied the department's direct and indirect procurement structure, key cost structures, and supply chain metrics, and reviewed sample supplier emails to understand negotiation practices. Examined Purchase Orders (POs), their confirmation workflow, and legal significance; observed how the Material Planning Excel tool schedules material requirements; and studied Incoterms for international procurement. Also reviewed supplier negotiation emails, prepared a courier package of metallized paper label samples for Soma Beer during supplier negotiations, and handed it to the Shipping Department for dispatch.",
+        tools: "SAP ERP, Material Planning Excel, Purchase Orders, Incoterms, Supplier Documentation, Shipping Coordination",
+        marginNote: "Strong procurement starts with understanding people, processes, and the terms behind every order."
+      },
+      {
+        week: "Week 02",
+        date: "Dec 07 – Dec 11, 2026",
+        title: "Purchase Price Variance (PPV) & Maverick Spend Analytics",
+        tags: ["#Analytics", "#Process", "#SAP_MM"],
+        breweryObservation: "Observed how seasonal year-end demand accelerates replenishment cycles across packaging consumables and preventive maintenance spares.",
+        procurementWork: "Built a clean Excel & Power Query analytical template to track Purchase Price Variance (PPV) by comparing standard contracted unit benchmarks against actual PO prices across anonymized SKU categories. Flagged off-contract ('maverick') spot orders for framework renewal review.",
+        tools: "Excel Power Query, PPV Modeling, Spend Categorization",
+        marginNote: "Turning raw ERP exports into variance tables shifts buying from reactive to strategic."
+      }
+    ];
+
+    const savedEntries = JSON.parse(localStorage.getItem('penukaLionScrapbookEntries'));
+    let entries = savedEntries || defaultEntries;
+    const weekOneRevision = "2026-12-04-3";
+    if (localStorage.getItem('penukaLionWeekOneRevision') !== weekOneRevision) {
+      const weekOneIndex = entries.findIndex(entry => entry.week === "Week 01");
+      if (weekOneIndex !== -1) {
+        entries[weekOneIndex] = { ...entries[weekOneIndex], ...defaultEntries[0] };
+        localStorage.setItem('penukaLionScrapbookEntries', JSON.stringify(entries));
+      }
+      localStorage.setItem('penukaLionWeekOneRevision', weekOneRevision);
+    }
+    let selectedStage = 0;
+    let activeTag = 'ALL';
+
+    // CHAPTER SWITCHER (BOOKMARK TABS)
+    function switchChapter(chapterId) {
+      document.querySelectorAll('.chapter-section').forEach(sec => sec.classList.add('hidden'));
+      const activeSec = document.getElementById(`chapter-${chapterId}`);
+      if (activeSec) {
+        activeSec.classList.remove('hidden');
+      }
+
+      // Desktop tabs visual state
+      document.querySelectorAll('.chapter-tab-desktop').forEach(btn => {
+        if (btn.dataset.tab === chapterId) {
+          btn.classList.add('translate-x-2', 'ring-2', 'ring-[#29221C]/30');
+        } else {
+          btn.classList.remove('translate-x-2', 'ring-2', 'ring-[#29221C]/30');
+        }
+      });
+
+      // Mobile tabs visual state
+      document.querySelectorAll('.chapter-tab-mobile').forEach(btn => {
+        if (btn.dataset.tab === chapterId) {
+          btn.classList.remove('bg-[#E8DEC8]', 'text-inkMuted');
+          btn.classList.add('bg-[#FAF5EB]', 'text-ink');
+        } else {
+          btn.classList.remove('bg-[#FAF5EB]', 'text-ink');
+          btn.classList.add('bg-[#E8DEC8]', 'text-inkMuted');
+        }
+      });
+    }
+
+    // RENDER POLAROID BREWING SCRAPBOOK
+    function renderBrewingScrapbook() {
+      const strip = document.getElementById('polaroidStrip');
+      const spread = document.getElementById('brewingDetailSpread');
+
+      strip.innerHTML = brewingStages.map(st => {
+        const isSelected = st.id === selectedStage;
+        return `
+          <button onclick="selectBrewingStage(${st.id})" class="polaroid-card text-left ${st.tilt} ${isSelected ? 'ring-2 ring-stampRed scale-[1.03]' : 'opacity-90'}">
+            <div class="h-24 rounded-sm bg-gradient-to-br ${st.color} p-2.5 flex flex-col justify-between text-white">
+              <span class="font-mono text-[10px] tracking-wider opacity-90">${st.code}</span>
+              <span class="font-serif text-sm font-bold leading-tight">${st.title}</span>
+            </div>
+            <p class="font-hand text-lg text-ink text-center mt-2 leading-none">${st.caption}</p>
+          </button>
+        `;
+      }).join('');
+
+      const cur = brewingStages[selectedStage];
+      spread.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Left Scrap: Craft & Sensory Story -->
+          <div class="lg:col-span-6 bg-white/85 rounded-2xl p-6 border border-[#D8CCB8] shadow-sm relative space-y-3">
+            <div class="washi-tape washi-amber w-24 h-5 absolute -top-2.5 left-6 -rotate-2"></div>
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-maltGold">${cur.code} • BREWHOUSE CRAFT</span>
+              <span class="font-hand text-xl text-inkMuted">${cur.caption}</span>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-ink">${cur.title}</h3>
+            <p class="text-sm text-ink leading-relaxed">${cur.craftStory}</p>
+          </div>
+
+          <!-- Right Scrap: Kraft Paper Procurement Connection -->
+          <div class="lg:col-span-6 kraft-scrap rounded-2xl p-6 relative space-y-4">
+            <div class="washi-tape washi-sage w-24 h-5 absolute -top-2.5 right-6 rotate-2"></div>
+            <span class="ink-stamp text-stampBlue text-xs">PROCUREMENT &amp; SUPPLY SCOPE</span>
+            <p class="text-sm text-ink leading-relaxed">${cur.procurementRole}</p>
+            <div class="pt-1">
+              <span class="font-mono text-[11px] uppercase text-inkMuted block mb-1.5">Key Sourcing Controls:</span>
+              <div class="flex flex-wrap gap-2">
+                ${cur.stamps.map(s => `<span class="px-2.5 py-1 rounded bg-[#FAF5EB] border border-[#B89D7A] font-mono text-xs font-bold text-ink">${s}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectBrewingStage(id) {
+      selectedStage = id;
+      renderBrewingScrapbook();
+    }
+
+    // RENDER WEEKLY JOURNAL ENTRIES
+    function renderJournalEntries() {
+      const feed = document.getElementById('journalEntriesFeed');
+      const q = document.getElementById('diarySearch').value.toLowerCase().trim();
+      document.getElementById('coverWeeksCount').textContent = `${String(entries.length).padStart(2, '0')} Weeks`;
+
+      const filtered = entries.filter(item => {
+        const tagMatch = activeTag === 'ALL' || item.tags.includes(activeTag);
+        const text = `${item.week} ${item.title} ${item.breweryObservation} ${item.procurementWork} ${item.tools} ${item.tags.join(' ')}`.toLowerCase();
+        return tagMatch && (!q || text.includes(q));
+      });
+
+      if (!filtered.length) {
+        feed.innerHTML = `
+          <div class="bg-white/75 rounded-2xl p-8 text-center border border-[#D8CCB8]">
+            <p class="font-serif text-lg font-bold text-ink">No matching journal scraps found</p>
+            <p class="font-mono text-xs text-inkMuted mt-1">Clear your search filter or click "ALL LOGS".</p>
+          </div>
+        `;
+        return;
+      }
+
+      feed.innerHTML = filtered.slice().reverse().map((item, idx) => `
+        <article class="bg-white/85 rounded-2xl p-5 sm:p-7 border border-[#D8CCB8] shadow-sm relative space-y-5">
+          <div class="washi-tape ${idx % 2 === 0 ? 'washi-amber -rotate-1' : 'washi-sage rotate-1'} w-28 h-5 absolute -top-2.5 left-8"></div>
+
+          <!-- Entry Header -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#E5DAC8] pb-3">
+            <div>
+              <div class="flex items-center gap-2.5">
+                <span class="ink-stamp text-stampRed text-xs">${item.week}</span>
+                <span class="font-mono text-xs text-inkMuted">${item.date}</span>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink mt-2">${item.title}</h3>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              ${item.tags.map(t => `<span class="px-2 py-0.5 rounded bg-[#EFE6D5] font-mono text-xs text-ink font-bold">${t}</span>`).join('')}
+            </div>
+          </div>
+
+          <!-- Two-Column Scrapbook Layout: Floor Polaroid Note + Ruled Log -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-5 kraft-scrap rounded-xl p-4 space-y-1.5">
+              <span class="font-mono text-[11px] font-bold uppercase text-inkMuted">Factory Floor Observation</span>
+              <p class="text-sm text-ink leading-relaxed">${item.breweryObservation}</p>
+            </div>
+
+            <div class="lg:col-span-7 ruled-lines px-2">
+              <span class="font-mono text-[11px] font-bold uppercase text-stampBlue block">Procurement &amp; Analytical Execution</span>
+              <p class="text-sm text-ink">${item.procurementWork}</p>
+            </div>
+          </div>
+
+          <!-- Bottom Margin Note & Stack -->
+          <div class="pt-3 border-t border-dashed border-[#D8CCB8] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <span class="font-mono text-xs text-inkMuted"><strong>TOOLS:</strong> ${item.tools}</span>
+            <div class="sticky-note px-3.5 py-1.5 -rotate-1">
+              <span class="font-hand text-xl text-ink font-bold">“${item.marginNote}”</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // TAG FILTER HANDLERS
+    document.querySelectorAll('.log-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.log-filter-btn').forEach(b => {
+          b.classList.remove('bg-ink', 'text-paper');
+          b.classList.add('bg-[#EFE6D5]', 'text-ink');
+        });
+        btn.classList.remove('bg-[#EFE6D5]', 'text-ink');
+        btn.classList.add('bg-ink', 'text-paper');
+        activeTag = btn.dataset.tag;
+        renderJournalEntries();
+      });
+    });
+
+    document.getElementById('diarySearch').addEventListener('input', renderJournalEntries);
+
+    // MODAL & ENTRY CREATION
+    function openModal() {
+      const m = document.getElementById('scrapModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeModal() {
+      const m = document.getElementById('scrapModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    document.getElementById('scrapForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const parsedTags = document.getElementById('inTags').value
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean)
+        .map(s => s.startsWith('#') ? s : `#${s}`);
+
+      entries.push({
+        week: document.getElementById('inWeek').value.trim(),
+        date: document.getElementById('inDate').value.trim(),
+        title: document.getElementById('inTitle').value.trim(),
+        tags: parsedTags.length ? parsedTags : ['#Brewhouse'],
+        breweryObservation: document.getElementById('inBrewery').value.trim(),
+        procurementWork: document.getElementById('inWork').value.trim(),
+        tools: document.getElementById('inTools').value.trim(),
+        marginNote: document.getElementById('inNote').value.trim()
+      });
+
+      localStorage.setItem('penukaLionScrapbookEntries', JSON.stringify(entries));
+      renderJournalEntries();
+      e.target.reset();
+      closeModal();
+      switchChapter('logs');
+    });
+
+    // COPY JSON FOR GITHUB PAGES
+    function copyDataArray() {
+      const code = `const defaultEntries = ${JSON.stringify(entries, null, 2)};`;
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+
+      const toast = document.getElementById('copyToast');
+      toast.textContent = "Copied updated entries JSON to clipboard!";
+      setTimeout(() => { toast.textContent = ""; }, 3500);
+    }
+
+    // INIT ON LOAD
+    window.addEventListener('DOMContentLoaded', () => {
+      renderBrewingScrapbook();
+      renderJournalEntries();
+      switchChapter('cover');
+    });
+  </script>
+</body>
+</html>
